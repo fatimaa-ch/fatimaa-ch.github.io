@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Fatima Choudhary — Cloud & DevOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
+:root {
+  --bg0:       #03070f;
+  --bg1:       #060d1c;
+  --bg2:       #091224;
+  --glass:     rgba(255,255,255,0.04);
+  --glass-b:   rgba(255,255,255,0.08);
+  --border:    rgba(255,255,255,0.07);
+  --border-h:  rgba(0,229,190,0.4);
+  --green:     #00e5be;
+  --green2:    #00b896;
+  --purple:    #7c6ff7;
+  --blue:      #4f8ef7;
+  --orange:    #f59e42;
+  --text:      #dde8f5;
+  --muted:     #5a7a9a;
+  --dim:       #2a3f5a;
+  --font:      'Outfit', sans-serif;
+  --mono:      'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font);
+  background:var(--bg0);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ═══════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════ */
+#cursor{
+  position:fixed;
+  width:10px;height:10px;
+  background:var(--green);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform .1s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;
+  width:36px;height:36px;
+  border:1.5px solid rgba(0,229,190,0.5);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transition:all .15s ease;
+}
+
+/* ═══════════════════════════════════════
+   CANVAS PARTICLES
+═══════════════════════════════════════ */
+#particles{
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.5;
+}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  padding:0 64px;
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(3,7,15,0.7);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--green);
+  letter-spacing:.05em;
+}
+.logo-dot{
+  width:8px;height:8px;
+  background:var(--green);
+  border-radius:50%;
+  animation:blink 2s infinite;
+}
+.nav-links{
+  display:flex;align-items:center;gap:8px;
+}
+.nav-links a{
+  padding:6px 16px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--muted);
+  text-decoration:none;
+  border-radius:6px;
+  transition:all .2s;
+  letter-spacing:.02em;
+}
+.nav-links a:hover{
+  color:var(--text);
+  background:var(--glass);
+}
+.nav-hire{
+  padding:8px 20px !important;
+  background:var(--green) !important;
+  color:#03070f !important;
+  font-weight:700 !important;
+  border-radius:8px !important;
+}
+.nav-hire:hover{
+  background:var(--green2) !important;
+  transform:translateY(-1px);
+  box-shadow:0 4px 20px rgba(0,229,190,0.3);
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:80px;
+  padding:120px 64px 80px;
+  max-width:1280px;
+  margin:0 auto;
+}
+
+/* Left column */
+.hero-left{
+  display:flex;flex-direction:column;gap:0;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;
+  background:rgba(0,229,190,0.08);
+  border:1px solid rgba(0,229,190,0.2);
+  border-radius:100px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--green);
+  letter-spacing:.12em;
+  width:fit-content;
+  margin-bottom:28px;
+  animation:fadeUp .5s .1s both;
+}
+.badge-dot{
+  width:6px;height:6px;
+  background:var(--green);
+  border-radius:50%;
+  animation:blink 1.5s infinite;
+}
+.hero-greeting{
+  font-size:16px;
+  color:var(--muted);
+  margin-bottom:8px;
+  font-weight:400;
+  animation:fadeUp .5s .2s both;
+}
+.hero-name{
+  font-size:clamp(48px,5.5vw,80px);
+  font-weight:900;
+  line-height:1;
+  letter-spacing:-.04em;
+  margin-bottom:4px;
+  animation:fadeUp .5s .3s both;
+  background:linear-gradient(135deg, #fff 40%, #7c8fa8);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-role{
+  font-size:clamp(22px,2.5vw,34px);
+  font-weight:700;
+  color:var(--green);
+  margin-bottom:28px;
+  animation:fadeUp .5s .4s both;
+  letter-spacing:-.02em;
+}
+.hero-desc{
+  font-size:16px;
+  line-height:1.8;
+  color:#7a99b8;
+  max-width:480px;
+  margin-bottom:40px;
+  animation:fadeUp .5s .5s both;
+  font-weight:400;
+}
+.hero-actions{
+  display:flex;gap:12px;flex-wrap:wrap;
+  animation:fadeUp .5s .6s both;
+}
+.btn-green{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;
+  background:var(--green);
+  color:#03070f;
+  font-size:14px;
+  font-weight:700;
+  text-decoration:none;
+  border-radius:10px;
+  transition:all .2s;
+  letter-spacing:.01em;
+}
+.btn-green:hover{
+  background:var(--green2);
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(0,229,190,.35);
+}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;
+  background:var(--glass);
+  color:var(--text);
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  border-radius:10px;
+  border:1px solid var(--border);
+  transition:all .2s;
+}
+.btn-ghost:hover{
+  border-color:var(--border-h);
+  color:var(--green);
+  transform:translateY(-2px);
+}
+
+/* Right: terminal card */
+.hero-right{
+  animation:fadeUp .5s .4s both;
+}
+.terminal{
+  background:#0a1628;
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04);
+}
+.terminal-bar{
+  background:#111d30;
+  padding:14px 20px;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.t-dot{
+  width:12px;height:12px;border-radius:50%;
+}
+.t-red{background:#ff5f57;}
+.t-yellow{background:#febc2e;}
+.t-green{background:#28c840;}
+.t-title{
+  font-family:var(--mono);font-size:12px;
+  color:var(--muted);margin-left:8px;
+}
+.terminal-body{
+  padding:24px 28px;
+  font-family:var(--mono);
+  font-size:13px;
+  line-height:2;
+}
+.t-line{display:flex;gap:12px;}
+.t-prompt{color:var(--green);}
+.t-cmd{color:#e2eaf6;}
+.t-comment{color:var(--muted);}
+.t-output{color:#7c6ff7;padding-left:20px;}
+.t-output.green{color:var(--green);}
+.t-output.blue{color:var(--blue);}
+.t-output.orange{color:var(--orange);}
+.t-cursor{
+  display:inline-block;
+  width:8px;height:14px;
+  background:var(--green);
+  animation:blink .9s infinite;
+  vertical-align:middle;
+}
+
+/* stats strip */
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  margin-top:20px;
+  border:1px solid var(--border);
+}
+.stat-box{
+  background:var(--bg1);
+  padding:20px;
+  text-align:center;
+}
+.stat-n{
+  font-size:28px;font-weight:800;
+  color:var(--green);font-family:var(--mono);
+}
+.stat-l{
+  font-size:11px;color:var(--muted);
+  letter-spacing:.06em;margin-top:2px;
+}
+
+/* ═══════════════════════════════════════
+   SECTION WRAPPER
+═══════════════════════════════════════ */
+.sec{
+  position:relative;z-index:1;
+  padding:100px 64px;
+  max-width:1280px;
+  margin:0 auto;
+}
+.sec-tag{
+  font-family:var(--mono);font-size:11px;
+  color:var(--green);letter-spacing:.2em;
+  margin-bottom:10px;
+}
+.sec-title{
+  font-size:clamp(28px,3.5vw,44px);
+  font-weight:800;letter-spacing:-.03em;
+  margin-bottom:56px;
+  line-height:1.1;
+}
+.sec-title em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--green),var(--blue));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+/* divider strip */
+.strip{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+  margin:0 64px;
+}
+
+/* ═══════════════════════════════════════
+   ABOUT STRIP
+═══════════════════════════════════════ */
+#about{
+  background:var(--bg1);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:60px 64px;
+}
+.about-inner{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+}
+.about-text p{
+  font-size:16px;line-height:1.9;
+  color:#7a99b8;margin-bottom:16px;
+}
+.about-text p:last-child{margin-bottom:0;}
+.about-highlights{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.hl-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  transition:border-color .2s;
+}
+.hl-card:hover{border-color:var(--border-h);}
+.hl-icon{font-size:24px;margin-bottom:8px;}
+.hl-label{font-size:13px;font-weight:600;margin-bottom:4px;}
+.hl-val{font-size:12px;color:var(--muted);font-family:var(--mono);}
+
+/* ═══════════════════════════════════════
+   SKILLS
+═══════════════════════════════════════ */
+.skills-bento{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:auto auto;
+  gap:16px;
+}
+.sk-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:28px;
+  transition:all .25s;
+  position:relative;
+  overflow:hidden;
+}
+.sk-card::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%, rgba(0,229,190,.06), transparent 60%);
+  opacity:0;
+  transition:opacity .3s;
+}
+.sk-card:hover{
+  border-color:rgba(0,229,190,.25);
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(0,0,0,.4);
+}
+.sk-card:hover::before{opacity:1;}
+
+.sk-card.wide{grid-column:span 2;}
+
+.sk-header{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;
+}
+.sk-emoji{
+  width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,229,190,.08);
+  border-radius:10px;
+  font-size:18px;
+}
+.sk-name{font-size:14px;font-weight:700;letter-spacing:-.01em;}
+.sk-sub{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{
+  padding:5px 12px;
+  border-radius:100px;
+  font-size:12px;
+  font-weight:500;
+  font-family:var(--mono);
+  letter-spacing:.02em;
+}
+.pill.g{background:rgba(0,229,190,.1);color:var(--green);border:1px solid rgba(0,229,190,.2);}
+.pill.b{background:rgba(79,142,247,.1);color:var(--blue);border:1px solid rgba(79,142,247,.2);}
+.pill.p{background:rgba(124,111,247,.1);color:var(--purple);border:1px solid rgba(124,111,247,.2);}
+.pill.o{background:rgba(245,158,66,.1);color:var(--orange);border:1px solid rgba(245,158,66,.2);}
+
+/* ═══════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════ */
+#projects-sec{background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.proj-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:36px;
+  display:flex;flex-direction:column;
+  transition:all .3s;
+  position:relative;
+  overflow:hidden;
+}
+.proj-card::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--green),var(--blue));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+}
+.proj-card:hover{
+  border-color:rgba(0,229,190,.2);
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.proj-card:hover::after{transform:scaleX(1);}
+
+.proj-top{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;margin-bottom:20px;
+}
+.proj-num{
+  font-family:var(--mono);font-size:11px;
+  color:var(--muted);letter-spacing:.15em;
+}
+.proj-links{display:flex;gap:8px;}
+.proj-link{
+  width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--muted);
+  font-size:14px;
+  text-decoration:none;
+  transition:all .2s;
+}
+.proj-link:hover{border-color:var(--border-h);color:var(--green);}
+.proj-title{
+  font-size:22px;font-weight:700;
+  letter-spacing:-.02em;margin-bottom:6px;
+}
+.proj-stack{
+  font-family:var(--mono);font-size:11px;
+  color:var(--green);letter-spacing:.08em;
+  margin-bottom:16px;
+}
+.proj-desc{
+  font-size:14px;line-height:1.75;
+  color:#6a8aa8;flex:1;margin-bottom:24px;
+}
+.proj-bullets{
+  list-style:none;margin-bottom:24px;
+}
+.proj-bullets li{
+  font-size:13px;line-height:1.7;
+  color:#5a7a9a;
+  padding:3px 0 3px 18px;
+  position:relative;
+}
+.proj-bullets li::before{
+  content:'→';
+  position:absolute;left:0;
+  color:var(--green);font-size:11px;
+  top:5px;
+}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;}
+
+/* ═══════════════════════════════════════
+   CERTIFICATIONS
+═══════════════════════════════════════ */
+.certs-row{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:16px;
+}
+.cert-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px 20px;
+  text-align:center;
+  transition:all .25s;
+}
+.cert-card:hover{
+  border-color:rgba(0,229,190,.25);
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(0,0,0,.3);
+}
+.cert-icon{font-size:32px;margin-bottom:12px;}
+.cert-name{font-size:13px;font-weight:600;margin-bottom:6px;line-height:1.4;}
+.cert-by{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:12px;}
+.cert-badge{
+  display:inline-block;
+  padding:3px 12px;
+  border-radius:100px;
+  font-family:var(--mono);font-size:10px;
+  letter-spacing:.06em;
+}
+.cert-badge.done{background:rgba(0,229,190,.1);color:var(--green);border:1px solid rgba(0,229,190,.2);}
+.cert-badge.wip{background:rgba(245,158,66,.1);color:var(--orange);border:1px solid rgba(245,158,66,.2);}
+
+/* ═══════════════════════════════════════
+   EDUCATION
+═══════════════════════════════════════ */
+.edu-wrapper{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:48px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:48px;
+  align-items:center;
+}
+.edu-year-badge{
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--green);
+  letter-spacing:.2em;
+  padding:20px 16px;
+  background:rgba(0,229,190,.06);
+  border:1px solid rgba(0,229,190,.15);
+  border-radius:12px;
+  white-space:nowrap;
+}
+.edu-content{}
+.edu-degree{
+  font-size:30px;font-weight:800;
+  letter-spacing:-.03em;margin-bottom:8px;
+}
+.edu-uni{
+  font-size:17px;color:var(--muted);margin-bottom:28px;
+  font-weight:400;
+}
+.edu-pills{display:flex;gap:10px;flex-wrap:wrap;}
+
+/* ═══════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════ */
+#contact-sec{
+  background:var(--bg1);
+  border-top:1px solid var(--border);
+}
+.contact-inner{
+  max-width:1280px;margin:0 auto;
+  padding:100px 64px;
+  text-align:center;
+}
+.contact-big{
+  font-size:clamp(36px,5vw,64px);
+  font-weight:900;
+  letter-spacing:-.04em;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+.contact-big span{
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.contact-sub{
+  font-size:16px;color:var(--muted);
+  margin-bottom:48px;max-width:480px;
+  margin-left:auto;margin-right:auto;
+  line-height:1.7;
+}
+.contact-cards{
+  display:flex;justify-content:center;gap:16px;
+  flex-wrap:wrap;
+}
+.contact-card{
+  display:flex;align-items:center;gap:12px;
+  padding:16px 28px;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:14px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:14px;
+  font-weight:500;
+  transition:all .2s;
+}
+.contact-card:hover{
+  border-color:var(--border-h);
+  color:var(--green);
+  transform:translateY(-3px);
+  box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+.contact-card-icon{font-size:20px;}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:28px 64px;
+  display:flex;justify-content:space-between;align-items:center;
+  position:relative;z-index:1;
+  flex-wrap:wrap;gap:12px;
+}
+footer p{
+  font-family:var(--mono);font-size:11px;
+  color:var(--muted);letter-spacing:.04em;
+}
+footer a{color:var(--green);text-decoration:none;}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+.reveal{
+  opacity:0;transform:translateY(32px);
+  transition:opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1);
+}
+.reveal.on{opacity:1;transform:none;}
+.reveal-d1{transition-delay:.1s;}
+.reveal-d2{transition-delay:.2s;}
+.reveal-d3{transition-delay:.3s;}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:900px){
+  nav{padding:0 24px;}
+  .nav-links a:not(.nav-hire){display:none;}
+  #hero{grid-template-columns:1fr;padding:100px 24px 60px;gap:48px;}
+  .hero-right{display:none;}
+  .about-inner{grid-template-columns:1fr;gap:40px;}
+  .sec{padding:70px 24px;}
+  #about{padding:60px 24px;}
+  .skills-bento{grid-template-columns:1fr 1fr;}
+  .sk-card.wide{grid-column:span 2;}
+  .projects-grid{grid-template-columns:1fr;}
+  .certs-row{grid-template-columns:1fr 1fr;}
+  .edu-wrapper{grid-template-columns:1fr;gap:24px;}
+  .edu-year-badge{writing-mode:horizontal-tb;}
+  footer{padding:24px;}
+  .contact-inner{padding:70px 24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- PARTICLES CANVAS -->
+<canvas id="particles"></canvas>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-dot"></div>
+    fatima.dev
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills-sec">Skills</a>
+    <a href="#projects-sec">Projects</a>
+    <a href="#certs-sec">Certs</a>
+    <a href="mailto:fatimacui59@gmail.com" class="nav-hire">Hire Me</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero" style="position:relative;z-index:1;">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      OPEN TO INTERNSHIP &amp; ENTRY-LEVEL
+    </div>
+    <p class="hero-greeting">Hi, I'm</p>
+    <h1 class="hero-name">Fatima<br/>Choudhary</h1>
+    <p class="hero-role">Cloud &amp; DevOps Engineer</p>
+    <p class="hero-desc">
+      Final-year Software Engineering student at COMSATS University Sahiwal.
+      I build real cloud infrastructure — AWS deployments, Linux automation,
+      Docker containers, and CI/CD pipelines.
+    </p>
+    <div class="hero-actions">
+      <a href="https://github.com/fatimaa-ch" target="_blank" class="btn-green">View Projects →</a>
+      <a href="mailto:fatimacui59@gmail.com" class="btn-ghost">✉ Contact Me</a>
+    </div>
+    <div class="hero-stats" style="margin-top:48px;">
+      <div class="stat-box">
+        <div class="stat-n">4+</div>
+        <div class="stat-l">PROJECTS</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">3</div>
+        <div class="stat-l">CLOUD CERTS</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">2027</div>
+        <div class="stat-l">GRADUATING</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terminal -->
+  <div class="hero-right">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="t-dot t-red"></div>
+        <div class="t-dot t-yellow"></div>
+        <div class="t-dot t-green"></div>
+        <span class="t-title">fatima@cloud:~</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-prompt">❯</span><span class="t-cmd">whoami</span></div>
+        <div class="t-output green">fatima_choudhary</div>
+        <br/>
+        <div class="t-line"><span class="t-prompt">❯</span><span class="t-cmd">cat skills.txt</span></div>
+        <div class="t-output blue">AWS EC2 · S3 · IAM</div>
+        <div class="t-output blue">Docker · Linux · Bash</div>
+        <div class="t-output blue">CI/CD · Git · Python</div>
+        <div class="t-output blue">Networking · REST APIs</div>
+        <br/>
+        <div class="t-line"><span class="t-prompt">❯</span><span class="t-cmd">cat status.json</span></div>
+        <div class="t-output">{</div>
+        <div class="t-output">&nbsp; "role": <span style="color:var(--green)">"Cloud Engineer"</span>,</div>
+        <div class="t-output">&nbsp; "location": <span style="color:var(--orange)">"Sahiwal, PK"</span>,</div>
+        <div class="t-output">&nbsp; "available": <span style="color:var(--green)">true</span>,</div>
+        <div class="t-output">&nbsp; "remote": <span style="color:var(--green)">true</span></div>
+        <div class="t-output">}</div>
+        <br/>
+        <div class="t-line"><span class="t-prompt">❯</span><span class="t-cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<div id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="sec-tag">// ABOUT ME</div>
+      <h2 class="sec-title" style="margin-bottom:24px;">Turning <em>cloud ideas</em><br/>into reality</h2>
+      <p>I'm a final-year Software Engineering student with a deep passion for Cloud Computing and DevOps. I don't just learn tools — I deploy real applications, automate real systems, and analyse real network traffic.</p>
+      <p>From spinning up AWS EC2 instances to writing Bash automation scripts, I approach every project the way a professional engineer would: with clean code, proper version control, and real-world workflows.</p>
+    </div>
+    <div class="about-highlights reveal reveal-d2">
+      <div class="hl-card">
+        <div class="hl-icon">☁️</div>
+        <div class="hl-label">Cloud Platforms</div>
+        <div class="hl-val">AWS · GCP · Azure</div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-icon">🐧</div>
+        <div class="hl-label">Linux Expert</div>
+        <div class="hl-val">Ubuntu · Bash · CLI</div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-icon">🚀</div>
+        <div class="hl-label">Deployed Projects</div>
+        <div class="hl-val">AWS EC2 · Laravel</div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-icon">🎓</div>
+        <div class="hl-label">COMSATS Sahiwal</div>
+        <div class="hl-val">BS SE · 7th Semester</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SKILLS ═══ -->
+<div id="skills-sec" class="sec">
+  <div class="sec-tag reveal">// EXPERTISE</div>
+  <h2 class="sec-title reveal">Technical <em>Skills</em></h2>
+  <div class="skills-bento">
+
+    <div class="sk-card wide reveal">
+      <div class="sk-header">
+        <div class="sk-emoji">☁️</div>
+        <div>
+          <div class="sk-name">Cloud &amp; Infrastructure</div>
+          <div class="sk-sub">hands-on project experience</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill g">AWS EC2</span>
+        <span class="pill g">AWS S3</span>
+        <span class="pill g">AWS IAM</span>
+        <span class="pill b">GCP Fundamentals</span>
+        <span class="pill b">Azure Fundamentals</span>
+        <span class="pill p">Cloud Deployment</span>
+      </div>
+    </div>
+
+    <div class="sk-card reveal reveal-d1">
+      <div class="sk-header">
+        <div class="sk-emoji">⚙️</div>
+        <div>
+          <div class="sk-name">DevOps &amp; CI/CD</div>
+          <div class="sk-sub">pipelines &amp; workflows</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill g">Git</span>
+        <span class="pill g">GitHub</span>
+        <span class="pill b">CI/CD</span>
+        <span class="pill p">Blue-Green</span>
+        <span class="pill p">Rolling Deploy</span>
+      </div>
+    </div>
+
+    <div class="sk-card reveal reveal-d2">
+      <div class="sk-header">
+        <div class="sk-emoji">🐳</div>
+        <div>
+          <div class="sk-name">Containers</div>
+          <div class="sk-sub">Docker hands-on labs</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill g">Docker</span>
+        <span class="pill b">Images</span>
+        <span class="pill b">Volumes</span>
+        <span class="pill b">Compose</span>
+      </div>
+    </div>
+
+    <div class="sk-card reveal">
+      <div class="sk-header">
+        <div class="sk-emoji">🐧</div>
+        <div>
+          <div class="sk-name">Linux &amp; Shell</div>
+          <div class="sk-sub">automation &amp; scripting</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill g">Ubuntu</span>
+        <span class="pill g">Bash</span>
+        <span class="pill b">Cron Jobs</span>
+        <span class="pill p">Permissions</span>
+      </div>
+    </div>
+
+    <div class="sk-card reveal reveal-d1">
+      <div class="sk-header">
+        <div class="sk-emoji">🌐</div>
+        <div>
+          <div class="sk-name">Networking</div>
+          <div class="sk-sub">protocols &amp; analysis</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill g">TCP/IP</span>
+        <span class="pill g">DNS</span>
+        <span class="pill b">HTTP/S</span>
+        <span class="pill b">Wireshark</span>
+        <span class="pill p">Subnetting</span>
+      </div>
+    </div>
+
+    <div class="sk-card reveal reveal-d2">
+      <div class="sk-header">
+        <div class="sk-emoji">💻</div>
+        <div>
+          <div class="sk-name">Programming</div>
+          <div class="sk-sub">scripting &amp; APIs</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill g">Python</span>
+        <span class="pill b">REST APIs</span>
+        <span class="pill b">PHP</span>
+        <span class="pill p">MySQL</span>
+        <span class="pill o">Postman</span>
+      </div>
+    </div>
+
+    <div class="sk-card reveal">
+      <div class="sk-header">
+        <div class="sk-emoji">🧪</div>
+        <div>
+          <div class="sk-name">QA &amp; Testing</div>
+          <div class="sk-sub">professional workflow</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill g">Manual Testing</span>
+        <span class="pill b">Jira</span>
+        <span class="pill b">Bug Reports</span>
+        <span class="pill p">Test Cases</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="strip"></div>
+
+<!-- ═══ PROJECTS ═══ -->
+<div id="projects-sec" style="position:relative;z-index:1;background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="sec" style="max-width:1280px;margin:0 auto;">
+    <div class="sec-tag reveal">// FEATURED WORK</div>
+    <h2 class="sec-title reveal">Real-World <em>Projects</em></h2>
+    <div class="projects-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-num">PROJECT 01</span>
+          <div class="proj-links">
+            <a href="https://github.com/fatimaa-ch/BookScout" target="_blank" class="proj-link" title="GitHub">⌥</a>
+            <a href="https://github.com/fatimaa-ch/BookScout" target="_blank" class="proj-link" title="Live">↗</a>
+          </div>
+        </div>
+        <h3 class="proj-title">BookScout — AWS EC2 App</h3>
+        <div class="proj-stack">Laravel · AWS EC2 · Git · PHP · MySQL</div>
+        <ul class="proj-bullets">
+          <li>Built full-stack course marketplace with user authentication &amp; enrollment system</li>
+          <li>Managed codebase via Git/GitHub branching — simulating real team workflows</li>
+          <li>Deployed on AWS EC2 Linux instance — end-to-end cloud deployment</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="pill g">AWS EC2</span>
+          <span class="pill g">Laravel</span>
+          <span class="pill b">Git</span>
+          <span class="pill b">PHP</span>
+          <span class="pill p">Linux</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal reveal-d1">
+        <div class="proj-top">
+          <span class="proj-num">PROJECT 02</span>
+          <div class="proj-links">
+            <a href="https://github.com/fatimaa-ch" target="_blank" class="proj-link" title="GitHub">⌥</a>
+            <a href="https://github.com/fatimaa-ch" target="_blank" class="proj-link" title="GitHub">↗</a>
+          </div>
+        </div>
+        <h3 class="proj-title">Linux Bash Automation</h3>
+        <div class="proj-stack">Linux · Bash · Cron Jobs · Shell Scripting</div>
+        <ul class="proj-bullets">
+          <li>Automated file management, log analysis &amp; directory monitoring via Bash</li>
+          <li>Cron jobs for scheduled task execution &amp; Linux file permissions</li>
+          <li>Eliminated repetitive sysadmin tasks through smart automation</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="pill g">Bash</span>
+          <span class="pill g">Linux</span>
+          <span class="pill b">Cron</span>
+          <span class="pill p">Automation</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-num">PROJECT 03</span>
+          <div class="proj-links">
+            <a href="https://github.com/fatimaa-ch" target="_blank" class="proj-link" title="GitHub">⌥</a>
+          </div>
+        </div>
+        <h3 class="proj-title">Network Traffic Analysis</h3>
+        <div class="proj-stack">Wireshark · TCP/IP · DNS · HTTP/S</div>
+        <ul class="proj-bullets">
+          <li>Captured &amp; analyzed real network packets — TCP/IP, DNS, HTTP protocols</li>
+          <li>Diagnosed latency issues &amp; protocol behavior from pcap files</li>
+          <li>Demonstrates core IT Support &amp; Cloud networking skills</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="pill g">Wireshark</span>
+          <span class="pill g">TCP/IP</span>
+          <span class="pill b">DNS</span>
+          <span class="pill b">Networking</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal reveal-d1">
+        <div class="proj-top">
+          <span class="proj-num">PROJECT 04</span>
+          <div class="proj-links">
+            <a href="https://github.com/fatimaa-ch" target="_blank" class="proj-link" title="GitHub">⌥</a>
+            <a href="https://github.com/fatimaa-ch" target="_blank" class="proj-link" title="GitHub">↗</a>
+          </div>
+        </div>
+        <h3 class="proj-title">Freelance Client Websites</h3>
+        <div class="proj-stack">PHP · REST APIs · Jira · QA Testing</div>
+        <ul class="proj-bullets">
+          <li>Delivered 2+ e-commerce websites with REST API integrations for real clients</li>
+          <li>Used Jira for task tracking &amp; filed detailed QA bug reports</li>
+          <li>End-to-end development — from UI to deployment &amp; testing</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="pill g">PHP</span>
+          <span class="pill g">REST APIs</span>
+          <span class="pill b">Jira</span>
+          <span class="pill o">QA</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CERTIFICATIONS ═══ -->
+<div id="certs-sec" class="sec">
+  <div class="sec-tag reveal">// CREDENTIALS</div>
+  <h2 class="sec-title reveal">Certifications &amp; <em>Courses</em></h2>
+  <div class="certs-row">
+    <div class="cert-card reveal">
+      <div class="cert-icon">☁️</div>
+      <div class="cert-name">AWS Cloud Practitioner Essentials</div>
+      <div class="cert-by">Amazon Web Services</div>
+      <span class="cert-badge wip">IN PROGRESS</span>
+    </div>
+    <div class="cert-card reveal reveal-d1">
+      <div class="cert-icon">🔵</div>
+      <div class="cert-name">Google Cloud Fundamentals</div>
+      <div class="cert-by">Google</div>
+      <span class="cert-badge done">COMPLETED</span>
+    </div>
+    <div class="cert-card reveal reveal-d2">
+      <div class="cert-icon">🪟</div>
+      <div class="cert-name">Azure Fundamentals AZ-900</div>
+      <div class="cert-by">Microsoft Learn</div>
+      <span class="cert-badge done">COMPLETED</span>
+    </div>
+    <div class="cert-card reveal reveal-d1">
+      <div class="cert-icon">🐧</div>
+      <div class="cert-name">Linux &amp; Bash Scripting</div>
+      <div class="cert-by">Self-Study · Hands-on</div>
+      <span class="cert-badge done">COMPLETED</span>
+    </div>
+    <div class="cert-card reveal reveal-d2">
+      <div class="cert-icon">🐳</div>
+      <div class="cert-name">Docker Fundamentals</div>
+      <div class="cert-by">Self-Study · Labs</div>
+      <span class="cert-badge done">COMPLETED</span>
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div style="margin-top:60px;">
+    <div class="sec-tag reveal">// EDUCATION</div>
+    <h2 class="sec-title reveal">Academic <em>Background</em></h2>
+    <div class="edu-wrapper reveal">
+      <div class="edu-year-badge">2023 — 2027</div>
+      <div class="edu-content">
+        <div class="edu-degree">BS Software Engineering</div>
+        <div class="edu-uni">COMSATS University Islamabad · Sahiwal Campus</div>
+        <div class="edu-pills">
+          <span class="pill g">7th Semester</span>
+          <span class="pill b">Graduating 2027</span>
+          <span class="pill p">Cloud &amp; DevOps Focus</span>
+          <span class="pill o">Sahiwal, Pakistan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div id="contact-sec">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p style="font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.2em;margin-bottom:16px;">// LET'S CONNECT</p>
+      <h2 class="contact-big">Ready to <span>build<br/>together?</span></h2>
+      <p class="contact-sub">Open to internships, entry-level roles, and freelance projects in Cloud, DevOps, and IT Support — remote or on-site.</p>
+    </div>
+    <div class="contact-cards reveal reveal-d1">
+      <a href="mailto:fatimacui59@gmail.com" target="_blank" class="contact-card">
+        <span class="contact-card-icon">✉️</span>
+        fatimacui59@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/fatima-choudhary-se" target="_blank" class="contact-card">
+        <span class="contact-card-icon">💼</span>
+        LinkedIn Profile
+      </a>
+      <a href="https://github.com/fatimaa-ch" target="_blank" class="contact-card">
+        <span class="contact-card-icon">🐙</span>
+        GitHub
+      </a>
+      <a href="tel:+923051573988" class="contact-card">
+        <span class="contact-card-icon">📞</span>
+        +92 305 1573988
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer style="position:relative;z-index:1;">
+  <p>© 2025 <a href="https://linkedin.com/in/fatima-choudhary-se" target="_blank">Fatima Choudhary</a> · Cloud &amp; DevOps Engineer</p>
+  <p>Sahiwal, Pakistan · Open to Remote Opportunities</p>
+</footer>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+/* --- Cursor --- */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=(mx-5)+'px'; cur.style.top=(my-5)+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=(rx-18)+'px'; ring.style.top=(ry-18)+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='scale(1.6)';ring.style.borderColor='var(--green)';});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='scale(1)';ring.style.borderColor='rgba(0,229,190,0.5)';});
+});
+
+/* --- Particles --- */
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<60;i++){
+  particles.push({
+    x:Math.random()*window.innerWidth,
+    y:Math.random()*window.innerHeight,
+    r:Math.random()*1.5+.5,
+    vx:(Math.random()-.5)*.3,
+    vy:(Math.random()-.5)*.3,
+    o:Math.random()*.5+.1
+  });
+}
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(0,229,190,${p.o})`;
+    ctx.fill();
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* --- Scroll Reveal --- */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
